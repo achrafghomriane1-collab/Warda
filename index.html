@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد خالتي وردة 🎂🌸</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Amiri:ital,wght@0,700;1,700&display=swap');
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #5a2a38;
+    background-color: #fff5f8;
+    background-image:
+      linear-gradient(90deg, rgba(255, 182, 203, 0.35) 50%, transparent 50%),
+      linear-gradient(rgba(255, 182, 203, 0.35) 50%, transparent 50%);
+    background-size: 40px 40px;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.96);
+    width: 92%;
+    max-width: 400px;
+    border-radius: 30px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(219, 84, 121, 0.22);
+    border: 3px solid #ffe0ea;
+    position: relative;
+    z-index: 5;
+  }
+  .progress-wrap {
+    width: 100%; height: 8px; background: #ffe5ec;
+    border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%; width: 14%;
+    background: linear-gradient(90deg, #ff7597, #ff9ebb);
+    transition: width 0.45s ease;
+  }
+  .step { display: none; animation: fadeIn 0.5s ease forwards; }
+  .step.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .badge {
+    display: inline-block; background: #ffe5ec; color: #d64d72;
+    font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;
+  }
+  .emoji-big { font-size: 62px; margin-bottom: 12px; display: inline-block; animation: float 2.5s ease-in-out infinite; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  h2 { font-size: 23px; margin-bottom: 12px; color: #d64d72; font-weight: 800; }
+  p { font-size: 16px; line-height: 1.7; margin-bottom: 22px; color: #6e3b49; }
+  .btn {
+    background: linear-gradient(45deg, #ff6b8b, #ff8fa3);
+    color: white; border: none; padding: 13px 30px; border-radius: 50px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35);
+    transition: all 0.25s ease; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.95); }
+
+  /* الكعكة والشمعة */
+  .cake-box { position: relative; margin: 25px auto 20px; width: 160px; height: 140px; cursor: pointer; }
+  .candle {
+    width: 14px; height: 42px; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff8fa3 5px, #ff8fa3 10px);
+    margin: 0 auto; border-radius: 4px; position: relative; z-index: 2;
+  }
+  .flame {
+    width: 18px; height: 26px; background: radial-gradient(circle, #fff700 20%, #ff9900 70%, #ff4500 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    position: absolute; top: -28px; left: -2px;
+    box-shadow: 0 0 15px #ff9900, 0 0 30px #ff4500;
+    animation: flicker 0.6s infinite alternate;
+  }
+  .flame.blown { display: none; }
+  @keyframes flicker { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.1) rotate(3deg); } }
+  .cake-top {
+    width: 140px; height: 42px; background: #ffb3c6; border-radius: 16px 16px 6px 6px;
+    margin: -4px auto 0; border-bottom: 6px solid #fff; position: relative;
+  }
+  .cake-bottom {
+    width: 160px; height: 50px; background: #ff8fab; border-radius: 10px 10px 20px 20px;
+    margin: 0 auto; box-shadow: 0 8px 15px rgba(214, 77, 114, 0.2);
+  }
+
+  /* بطاقات الأمنيات */
+  .wishes-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+  .wish-card {
+    background: #fff5f8; border: 1.5px dashed #ff8fa3; border-radius: 16px;
+    padding: 14px; cursor: pointer; transition: all 0.3s; font-weight: 700; font-size: 15px; color: #d64d72;
+  }
+  .wish-card.opened { background: #ffe5ec; border-style: solid; color: #5a2a38; }
+
+  /* البالونات */
+  .balloons-area { display: flex; justify-content: center; gap: 18px; margin: 24px 0; min-height: 110px; align-items: center; }
+  .balloon {
+    font-size: 56px; cursor: pointer; transition: transform 0.25s ease;
+    animation: sway 2s ease-in-out infinite alternate; user-select: none;
+  }
+  .balloon:hover { transform: scale(1.15); }
+  @keyframes sway { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-10px) rotate(4deg); } }
+
+  /* الظرف والرسالة */
+  .envelope {
+    width: 150px; height: 100px; background: #ff758f; margin: 18px auto 24px;
+    border-radius: 14px; position: relative; display: flex; justify-content: center; align-items: center; cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 117, 143, 0.35);
+  }
+  .envelope::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    border-left: 75px solid transparent; border-right: 75px solid transparent; border-top: 56px solid #ff4d6d;
+  }
+  .heart-seal { font-size: 34px; z-index: 2; }
+  .letter-box {
+    background: #fff9fb; border: 2px dashed #ffb3c1; border-radius: 20px;
+    padding: 20px 16px; margin-bottom: 18px; width: 100%; overflow: hidden;
+  }
+  #typedMessage {
+    font-size: 15.5px; line-height: 1.85; color: #5a2a38; font-weight: 600;
+    white-space: normal; word-wrap: break-word; overflow-wrap: break-word;
+  }
+  .signature {
+    font-family: 'Amiri', serif; font-size: 24px; color: #d64d72;
+    margin-top: 14px; font-weight: 700;
+  }
+  .music-btn {
+    position: fixed; top: 14px; left: 14px; background: rgba(255,255,255,0.92);
+    border: 1.5px solid #ffb3c1; border-radius: 50%; width: 44px; height: 44px;
+    font-size: 19px; cursor: pointer; z-index: 20; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .floating-items { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+</style>
+</head>
+<body>
+
+<button class="music-btn" id="musicBtn" onclick="toggleAudio()">🎵</button>
+<div class="floating-items" id="particles"></div>
+
+<div class="card">
+  <div class="progress-wrap"><div class="progress-bar" id="pBar"></div></div>
+
+  <!-- المرحلة 1: الترحيب -->
+  <div class="step active" id="step1">
+    <div class="emoji-big">🌸</div>
+    <div class="badge">مفاجأة خاصة من القلب</div>
+    <h2>خالتي الغالية وردة ❤️</h2>
+    <p>اليوم ليس يوماً عادياً، إنه يوم ميلاد أجمل وأحنّ قلب... جهزت لكِ هذه المفاجأة الصغيرة.</p>
+    <button class="btn" onclick="startCelebration()">افتحي المفاجأة ✨</button>
+  </div>
+
+  <!-- المرحلة 2: إطفاء الشمعة -->
+  <div class="step" id="step2">
+    <div class="badge">الخطوة 1: أمنية العيد 🎂</div>
+    <h2>تمنّي أمنية جميلة</h2>
+    <p style="font-size: 14.5px; margin-bottom: 5px;">المسي شعلة الشمعة لإطفائها والاحتفال:</p>
+    <div class="cake-box" onclick="blowCandle()">
+      <div class="candle"><div class="flame" id="flame"></div></div>
+      <div class="cake-top"></div>
+      <div class="cake-bottom"></div>
+    </div>
+    <p id="candleHint" style="font-size: 14px; color: #d64d72; font-weight: 700;">المسي الشمعة 👆</p>
+  </div>
+
+  <!-- المرحلة 3: بطاقات التقدير الـ 3 -->
+  <div class="step" id="step3">
+    <div class="badge">الخطوة 2: رسائل من القلب 💐</div>
+    <h2>3 أشياء أشكركِ عليها</h2>
+    <p style="font-size: 14.5px; margin-bottom: 12px;">افتحي البطاقات الثلاث باللمس:</p>
+    <div class="wishes-grid">
+      <div class="wish-card" onclick="openWish(this, '1. شكراً على طيبتكِ وحنانكِ الذي يشبه حنان الأم تماماً. 🌷')">🎁 البطاقة الأولى</div>
+      <div class="wish-card" onclick="openWish(this, '2. شكراً على ابتسامتكِ التي تملأ المكان بهجة ودفئاً. ✨')">🎁 البطاقة الثانية</div>
+      <div class="wish-card" onclick="openWish(this, '3. وجودكِ في حياتنا نعمة كبيرة ندعو الله أن يديمها. ❤️')">🎁 البطاقة الثالثة</div>
+    </div>
+    <button class="btn" id="wishesBtn" style="display:none;" onclick="goStep(4, 58)">تابعي المفاجأة 💕</button>
+  </div>
+
+  <!-- المرحلة 4: فرقعة البالونات -->
+  <div class="step" id="step4">
+    <div class="badge">الخطوة 3: بهجة العيد 🎈</div>
+    <h2>فرقعي البالونات الثلاث!</h2>
+    <p style="font-size: 14.5px; margin-bottom: 8px;">المسي كل بالون لتظهر لكِ دعوة جميلة:</p>
+    <div class="balloons-area">
+      <div class="balloon" onclick="popBalloon(this, 'صحة وعافية دائمة 🌿')">🎈</div>
+      <div class="balloon" onclick="popBalloon(this, 'سعادة لا تنتهي ✨')">🎈</div>
+      <div class="balloon" onclick="popBalloon(this, 'عمر مديد بالخير 🤲')">🎈</div>
+    </div>
+    <p id="balloonMsg" style="font-size: 15px; font-weight: 700; color: #d64d72; min-height: 24px;"></p>
+    <button class="btn" id="balloonsBtn" style="display:none;" onclick="goStep(5, 74)">افتحي الظرف الأخير 💌</button>
+  </div>
+
+  <!-- المرحلة 5: الظرف المغلق -->
+  <div class="step" id="step5">
+    <div class="badge">الخطوة 4: رسالة خاصة 💌</div>
+    <h2>رسالة لخالتي وردة</h2>
+    <p>بمناسبة عيد ميلادكِ، كتبت لكِ هذه الكلمات من صميم قلبي...</p>
+    <div class="envelope" onclick="openFinalCard()"><div class="heart-seal">❤️</div></div>
+    <button class="btn" onclick="openFinalCard()">اقرئي الرسالة 🌸</button>
+  </div>
+
+  <!-- المرحلة 6: الرسالة النهائية والاحتفال -->
+  <div class="step" id="step6">
+    <div class="emoji-big" style="font-size: 46px; margin-bottom: 6px;">👑🌸</div>
+    <div class="letter-box">
+      <h2 style="font-size: 20px; margin-bottom: 10px;">كل عام وأنتِ بألف خير خالتي وردة</h2>
+      <p id="typedMessage"></p>
+      <div class="signature">ابنكِ المُحب: أشرف ❤️</div>
+    </div>
+    <button class="btn" onclick="launchCelebration()">أرسلي الورود والقلوب 🌹💖</button>
+  </div>
+</div>
+
+<script>
+  let audioCtx = null;
+  let isPlaying = false;
+  let melodyTimer = null;
+  let wishesOpened = 0;
+  let poppedCount = 0;
+
+  // موسيقى هادئة (صندوق موسيقى عيد ميلاد سعيد بنغمة دافئة)
+  const notes = [
+    {f: 261.63, d: 0.4}, {f: 261.63, d: 0.4}, {f: 293.66, d: 0.8}, {f: 261.63, d: 0.8}, {f: 349.23, d: 0.8}, {f: 329.63, d: 1.4},
+    {f: 261.63, d: 0.4}, {f: 261.63, d: 0.4}, {f: 293.66, d: 0.8}, {f: 261.63, d: 0.8}, {f: 392.00, d: 0.8}, {f: 349.23, d: 1.4},
+    {f: 261.63, d: 0.4}, {f: 261.63, d: 0.4}, {f: 523.25, d: 0.8}, {f: 440.00, d: 0.8}, {f: 349.23, d: 0.8}, {f: 329.63, d: 0.8}, {f: 293.66, d: 1.4},
+    {f: 466.16, d: 0.4}, {f: 466.16, d: 0.4}, {f: 440.00, d: 0.8}, {f: 349.23, d: 0.8}, {f: 392.00, d: 0.8}, {f: 349.23, d: 1.6}
+  ];
+  let noteIdx = 0;
+
+  function playMusicBox() {
+    if (!isPlaying) return;
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    const n = notes[noteIdx];
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(n.f, audioCtx.currentTime);
+
+    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.12, audioCtx.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + n.d * 0.95);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + n.d);
+
+    noteIdx = (noteIdx + 1) % notes.length;
+    melodyTimer = setTimeout(playMusicBox, n.d * 650);
+  }
+
+  function startCelebration() {
+    isPlaying = true;
+    playMusicBox();
+    goStep(2, 28);
+  }
+
+  function toggleAudio() {
+    if (isPlaying) {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      document.getElementById('musicBtn').textContent = '🔇';
+    } else {
+      isPlaying = true;
+      playMusicBox();
+      document.getElementById('musicBtn').textContent = '🎵';
+    }
+  }
+
+  function goStep(num, prog) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + num).classList.add('active');
+    document.getElementById('pBar').style.width = prog + '%';
+  }
+
+  function blowCandle() {
+    const flame = document.getElementById('flame');
+    if (!flame.classList.contains('blown')) {
+      flame.classList.add('blown');
+      document.getElementById('candleHint').textContent = "أمنية محققة بإذن الله! 🎉✨";
+      launchCelebration();
+      setTimeout(() => goStep(3, 44), 2200);
+    }
+  }
+
+  function openWish(el, text) {
+    if (!el.classList.contains('opened')) {
+      el.classList.add('opened');
+      el.textContent = text;
+      wishesOpened++;
+      if (wishesOpened === 3) {
+        document.getElementById('wishesBtn').style.display = 'inline-block';
+      }
+    }
+  }
+
+  function popBalloon(el, msg) {
+    if (el.dataset.popped) return;
+    el.dataset.popped = "1";
+    el.textContent = "✨";
+    document.getElementById('balloonMsg').textContent = msg;
+    poppedCount++;
+    if (poppedCount === 3) {
+      launchCelebration();
+      document.getElementById('balloonsBtn').style.display = 'inline-block';
+    }
+  }
+
+  function openFinalCard() {
+    goStep(6, 100);
+    launchCelebration();
+    const message = "خالتي الغالية وردة، في عيد ميلادكِ أتمنى لكِ من كل قلبي الصحة والعافية والسعادة الدائمة. أنتِ لستِ مجرد خالة، بل أم ثانية ومصدر حب ودفء لنا جميعاً. حفظكِ الله وأدام ابتسامتكِ الجميلة.";
+    const box = document.getElementById('typedMessage');
+    box.textContent = "";
+    let i = 0;
+    const typer = setInterval(() => {
+      box.textContent += message.charAt(i);
+      i++;
+      if (i >= message.length) clearInterval(typer);
+    }, 50);
+  }
+
+  function launchCelebration() {
+    const container = document.getElementById('particles');
+    const items = ['🌸', '🌹', '❤️', '🎂', '✨', '🌷', '💖'];
+    for (let i = 0; i < 36; i++) {
+      const p = document.createElement('div');
+      p.textContent = items[Math.floor(Math.random() * items.length)];
+      p.style.position = 'absolute';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.top = '100vh';
+      p.style.fontSize = (Math.random() * 20 + 20) + 'px';
+      p.style.transition = `transform ${Math.random() * 2 + 2.2}s ease-out, opacity 2.6s`;
+      container.appendChild(p);
+      setTimeout(() => {
+        p.style.transform = `translateY(-110vh) rotate(${Math.random() * 360}deg)`;
+        p.style.opacity = '0';
+      }, 50);
+      setTimeout(() => p.remove(), 3800);
+    }
+  }
+</script>
+</body>
+</html>
