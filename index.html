@@ -15,18 +15,18 @@
     align-items: center;
     overflow: hidden;
     color: #5a2a38;
-    background-color: #fff5f8;
+    background-color: #fff6f9;
     background-image:
       linear-gradient(90deg, rgba(255, 182, 203, 0.35) 50%, transparent 50%),
       linear-gradient(rgba(255, 182, 203, 0.35) 50%, transparent 50%);
-    background-size: 40px 40px;
+    background-size: 36px 36px;
   }
   .card {
     background: rgba(255, 255, 255, 0.96);
     width: 92%;
     max-width: 400px;
     border-radius: 30px;
-    padding: 30px 22px;
+    padding: 28px 22px;
     text-align: center;
     box-shadow: 0 18px 40px rgba(219, 84, 121, 0.22);
     border: 3px solid #ffe0ea;
@@ -35,7 +35,7 @@
   }
   .progress-wrap {
     width: 100%; height: 8px; background: #ffe5ec;
-    border-radius: 10px; margin-bottom: 22px; overflow: hidden;
+    border-radius: 10px; margin-bottom: 20px; overflow: hidden;
   }
   .progress-bar {
     height: 100%; width: 14%;
@@ -52,21 +52,32 @@
     display: inline-block; background: #ffe5ec; color: #d64d72;
     font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;
   }
-  .emoji-big { font-size: 62px; margin-bottom: 12px; display: inline-block; animation: float 2.5s ease-in-out infinite; }
+  .emoji-big { font-size: 60px; margin-bottom: 12px; display: inline-block; animation: float 2.5s ease-in-out infinite; }
   @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-  h2 { font-size: 23px; margin-bottom: 12px; color: #d64d72; font-weight: 800; }
-  p { font-size: 16px; line-height: 1.7; margin-bottom: 22px; color: #6e3b49; }
+  h2 { font-size: 22px; margin-bottom: 12px; color: #d64d72; font-weight: 800; }
+  p { font-size: 15.5px; line-height: 1.7; margin-bottom: 20px; color: #6e3b49; }
   .btn {
     background: linear-gradient(45deg, #ff6b8b, #ff8fa3);
-    color: white; border: none; padding: 13px 30px; border-radius: 50px;
+    color: white; border: none; padding: 13px 28px; border-radius: 50px;
     font-size: 16px; font-weight: 700; cursor: pointer;
     box-shadow: 0 8px 20px rgba(255, 107, 139, 0.35);
     transition: all 0.25s ease; font-family: inherit;
   }
   .btn:active { transform: scale(0.95); }
+  .opt-btn {
+    display: block; width: 100%; background: #fff5f8; color: #d64d72;
+    border: 1.5px solid #ffb3c1; padding: 12px; border-radius: 16px;
+    font-size: 15px; font-weight: 700; margin-bottom: 10px; cursor: pointer;
+    transition: all 0.2s; font-family: inherit;
+  }
+  .opt-btn:hover { background: #ffe5ec; }
+  .feedback {
+    font-size: 14.5px; font-weight: 700; color: #d6336c;
+    min-height: 26px; margin-top: 8px; line-height: 1.5;
+  }
 
   /* الكعكة والشمعة */
-  .cake-box { position: relative; margin: 25px auto 20px; width: 160px; height: 140px; cursor: pointer; }
+  .cake-box { position: relative; margin: 25px auto 18px; width: 160px; height: 140px; cursor: pointer; }
   .candle {
     width: 14px; height: 42px; background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff8fa3 5px, #ff8fa3 10px);
     margin: 0 auto; border-radius: 4px; position: relative; z-index: 2;
@@ -89,18 +100,18 @@
     margin: 0 auto; box-shadow: 0 8px 15px rgba(214, 77, 114, 0.2);
   }
 
-  /* بطاقات الأمنيات */
+  /* بطاقات التقدير */
   .wishes-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
   .wish-card {
     background: #fff5f8; border: 1.5px dashed #ff8fa3; border-radius: 16px;
-    padding: 14px; cursor: pointer; transition: all 0.3s; font-weight: 700; font-size: 15px; color: #d64d72;
+    padding: 14px; cursor: pointer; transition: all 0.3s; font-weight: 700; font-size: 14.5px; color: #d64d72;
   }
   .wish-card.opened { background: #ffe5ec; border-style: solid; color: #5a2a38; }
 
   /* البالونات */
-  .balloons-area { display: flex; justify-content: center; gap: 18px; margin: 24px 0; min-height: 110px; align-items: center; }
+  .balloons-area { display: flex; justify-content: center; gap: 18px; margin: 22px 0; min-height: 105px; align-items: center; }
   .balloon {
-    font-size: 56px; cursor: pointer; transition: transform 0.25s ease;
+    font-size: 54px; cursor: pointer; transition: transform 0.25s ease;
     animation: sway 2s ease-in-out infinite alternate; user-select: none;
   }
   .balloon:hover { transform: scale(1.15); }
@@ -148,15 +159,25 @@
   <!-- المرحلة 1: الترحيب -->
   <div class="step active" id="step1">
     <div class="emoji-big">🌸</div>
-    <div class="badge">مفاجأة خاصة من القلب</div>
+    <div class="badge">هدية خاصة من القلب</div>
     <h2>خالتي الغالية وردة ❤️</h2>
-    <p>اليوم ليس يوماً عادياً، إنه يوم ميلاد أجمل وأحنّ قلب... جهزت لكِ هذه المفاجأة الصغيرة.</p>
-    <button class="btn" onclick="startCelebration()">افتحي المفاجأة ✨</button>
+    <p>اليوم ليس يوماً عادياً، إنه يوم ميلاد أطيب وأحنّ قلب... جهزت لكِ هذه المفاجأة الصغيرة.</p>
+    <button class="btn" onclick="startCelebration()">ابدئي المفاجأة ✨</button>
   </div>
 
-  <!-- المرحلة 2: إطفاء الشمعة -->
+  <!-- المرحلة 2: سؤال لطيف -->
   <div class="step" id="step2">
-    <div class="badge">الخطوة 1: أمنية العيد 🎂</div>
+    <div class="badge">المرحلة 1 / 6</div>
+    <h2>من هي صاحبة القلب الأبيض والابتسامة الدافئة؟ 🌷</h2>
+    <button class="opt-btn" onclick="ansQuiz1()">أ) خالتي وردة 👑</button>
+    <button class="opt-btn" onclick="ansQuiz1()">ب) ست الكل خالتي وردة 💖</button>
+    <button class="opt-btn" onclick="ansQuiz1()">ج) بالتأكيد خالتي وردة 🌸</button>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- المرحلة 3: إطفاء الشمعة -->
+  <div class="step" id="step3">
+    <div class="badge">المرحلة 2 / 6 — أمنية العيد 🎂</div>
     <h2>تمنّي أمنية جميلة</h2>
     <p style="font-size: 14.5px; margin-bottom: 5px;">المسي شعلة الشمعة لإطفائها والاحتفال:</p>
     <div class="cake-box" onclick="blowCandle()">
@@ -167,9 +188,9 @@
     <p id="candleHint" style="font-size: 14px; color: #d64d72; font-weight: 700;">المسي الشمعة 👆</p>
   </div>
 
-  <!-- المرحلة 3: بطاقات التقدير الـ 3 -->
-  <div class="step" id="step3">
-    <div class="badge">الخطوة 2: رسائل من القلب 💐</div>
+  <!-- المرحلة 4: بطاقات التقدير الـ 3 -->
+  <div class="step" id="step4">
+    <div class="badge">المرحلة 3 / 6 — رسائل تقدير 💐</div>
     <h2>3 أشياء أشكركِ عليها</h2>
     <p style="font-size: 14.5px; margin-bottom: 12px;">افتحي البطاقات الثلاث باللمس:</p>
     <div class="wishes-grid">
@@ -177,12 +198,12 @@
       <div class="wish-card" onclick="openWish(this, '2. شكراً على ابتسامتكِ التي تملأ المكان بهجة ودفئاً. ✨')">🎁 البطاقة الثانية</div>
       <div class="wish-card" onclick="openWish(this, '3. وجودكِ في حياتنا نعمة كبيرة ندعو الله أن يديمها. ❤️')">🎁 البطاقة الثالثة</div>
     </div>
-    <button class="btn" id="wishesBtn" style="display:none;" onclick="goStep(4, 58)">تابعي المفاجأة 💕</button>
+    <button class="btn" id="wishesBtn" style="display:none;" onclick="goStep(5, 68)">تابعي المفاجأة 💕</button>
   </div>
 
-  <!-- المرحلة 4: فرقعة البالونات -->
-  <div class="step" id="step4">
-    <div class="badge">الخطوة 3: بهجة العيد 🎈</div>
+  <!-- المرحلة 5: فرقعة البالونات -->
+  <div class="step" id="step5">
+    <div class="badge">المرحلة 4 / 6 — بهجة العيد 🎈</div>
     <h2>فرقعي البالونات الثلاث!</h2>
     <p style="font-size: 14.5px; margin-bottom: 8px;">المسي كل بالون لتظهر لكِ دعوة جميلة:</p>
     <div class="balloons-area">
@@ -191,20 +212,20 @@
       <div class="balloon" onclick="popBalloon(this, 'عمر مديد بالخير 🤲')">🎈</div>
     </div>
     <p id="balloonMsg" style="font-size: 15px; font-weight: 700; color: #d64d72; min-height: 24px;"></p>
-    <button class="btn" id="balloonsBtn" style="display:none;" onclick="goStep(5, 74)">افتحي الظرف الأخير 💌</button>
+    <button class="btn" id="balloonsBtn" style="display:none;" onclick="goStep(6, 84)">افتحي الظرف الأخير 💌</button>
   </div>
 
-  <!-- المرحلة 5: الظرف المغلق -->
-  <div class="step" id="step5">
-    <div class="badge">الخطوة 4: رسالة خاصة 💌</div>
+  <!-- المرحلة 6: الظرف المغلق -->
+  <div class="step" id="step6">
+    <div class="badge">المرحلة 5 / 6 — رسالة خاصة 💌</div>
     <h2>رسالة لخالتي وردة</h2>
     <p>بمناسبة عيد ميلادكِ، كتبت لكِ هذه الكلمات من صميم قلبي...</p>
     <div class="envelope" onclick="openFinalCard()"><div class="heart-seal">❤️</div></div>
     <button class="btn" onclick="openFinalCard()">اقرئي الرسالة 🌸</button>
   </div>
 
-  <!-- المرحلة 6: الرسالة النهائية والاحتفال -->
-  <div class="step" id="step6">
+  <!-- المرحلة 7: الرسالة النهائية والاحتفال -->
+  <div class="step" id="step7">
     <div class="emoji-big" style="font-size: 46px; margin-bottom: 6px;">👑🌸</div>
     <div class="letter-box">
       <h2 style="font-size: 20px; margin-bottom: 10px;">كل عام وأنتِ بألف خير خالتي وردة</h2>
@@ -221,8 +242,8 @@
   let melodyTimer = null;
   let wishesOpened = 0;
   let poppedCount = 0;
+  let locked = false;
 
-  // موسيقى هادئة (صندوق موسيقى عيد ميلاد سعيد بنغمة دافئة)
   const notes = [
     {f: 261.63, d: 0.4}, {f: 261.63, d: 0.4}, {f: 293.66, d: 0.8}, {f: 261.63, d: 0.8}, {f: 349.23, d: 0.8}, {f: 329.63, d: 1.4},
     {f: 261.63, d: 0.4}, {f: 261.63, d: 0.4}, {f: 293.66, d: 0.8}, {f: 261.63, d: 0.8}, {f: 392.00, d: 0.8}, {f: 349.23, d: 1.4},
@@ -258,7 +279,7 @@
   function startCelebration() {
     isPlaying = true;
     playMusicBox();
-    goStep(2, 28);
+    goStep(2, 26);
   }
 
   function toggleAudio() {
@@ -274,9 +295,16 @@
   }
 
   function goStep(num, prog) {
+    locked = false;
     document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
     document.getElementById('step' + num).classList.add('active');
     document.getElementById('pBar').style.width = prog + '%';
+  }
+
+  function ansQuiz1() {
+    if (locked) return; locked = true;
+    document.getElementById('fb1').textContent = "إجابة صحيحة! حفظكِ الله وأدامكِ تاجاً على رؤوسنا 👑❤️";
+    setTimeout(() => goStep(3, 40), 2800);
   }
 
   function blowCandle() {
@@ -285,7 +313,7 @@
       flame.classList.add('blown');
       document.getElementById('candleHint').textContent = "أمنية محققة بإذن الله! 🎉✨";
       launchCelebration();
-      setTimeout(() => goStep(3, 44), 2200);
+      setTimeout(() => goStep(4, 54), 2200);
     }
   }
 
@@ -313,7 +341,7 @@
   }
 
   function openFinalCard() {
-    goStep(6, 100);
+    goStep(7, 100);
     launchCelebration();
     const message = "خالتي الغالية وردة، في عيد ميلادكِ أتمنى لكِ من كل قلبي الصحة والعافية والسعادة الدائمة. أنتِ لستِ مجرد خالة، بل أم ثانية ومصدر حب ودفء لنا جميعاً. حفظكِ الله وأدام ابتسامتكِ الجميلة.";
     const box = document.getElementById('typedMessage');
